@@ -1,0 +1,78 @@
+/* ==========================================================================
+   Kerf Design System — Limestone & Obsidian Studio
+   Native color-scheme: light dark + light-dark() with verified WCAG contrast
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Surfaces */
+  --surface-canvas: light-dark(#F5F2EC, #121110);
+  --surface-card: light-dark(#FFFDF9, #1C1A18);
+  --surface-card-raised: light-dark(#FFFFFF, #24211E);
+  --surface-sunken: light-dark(#EAE4DA, #25221F);
+  --surface-nav: light-dark(rgba(255, 253, 249, 0.90), rgba(28, 26, 24, 0.90));
+  --surface-backdrop: light-dark(rgba(30, 27, 24, 0.42), rgba(0, 0, 0, 0.62));
+
+  /* Inks */
+  --ink-primary: light-dark(#1E1B18, #F2EDE4);
+  --ink-muted: light-dark(#5E554B, #A89F93);
+  --ink-subtle: light-dark(#6D6459, #948B7F);
+
+  /* Accents (WCAG AA/AAA verified on both surfaces) */
+  --accent-clay: light-dark(#A64126, #E38468);
+  --accent-clay-soft: light-dark(rgba(166, 65, 38, 0.11), rgba(227, 132, 104, 0.16));
+  --accent-clay-ink: light-dark(#FFFDF9, #1A1412);
+
+  --accent-pine: light-dark(#23493B, #6FB398);
+  --accent-pine-soft: light-dark(rgba(35, 73, 59, 0.11), rgba(111, 179, 152, 0.16));
+  --accent-pine-ink: light-dark(#FFFDF9, #101C17);
+
+  /* Heatmap ramp (quiet stone -> burnished clay -> deep pine) */
+  --heat-0: light-dark(#E8E2D7, #23201D);
+  --heat-1: light-dark(#DFC1B4, #4D3028);
+  --heat-2: light-dark(#C9846C, #8E4B37);
+  --heat-3: light-dark(#4F7D6A, #3C725D);
+  --heat-4: light-dark(#23493B, #6FB398);
+
+  /* Hairlines & tactile static elevation */
+  --rule-hairline: light-dark(rgba(30, 27, 24, 0.10), rgba(242, 237, 228, 0.10));
+  --rule-strong: light-dark(rgba(30, 27, 24, 0.18), rgba(242, 237, 228, 0.18));
+  --shadow-color-soft: light-dark(rgba(30, 27, 24, 0.06), rgba(0, 0, 0, 0.36));
+  --shadow-color-deep: light-dark(rgba(30, 27, 24, 0.16), rgba(0, 0, 0, 0.62));
+  --shadow-card: 0 1px 2px var(--shadow-color-soft), 0 10px 28px -18px var(--shadow-color-deep);
+  --shadow-nav: 0 10px 30px -12px var(--shadow-color-deep);
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Figtree', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* Motion Curves (120Hz spring feel) */
+  --ease-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-tactile: cubic-bezier(0.2, 0.9, 0.3, 1);
+
+  /* Layout */
+  --app-max-width: 460px;
+  --nav-height: 66px;
+}
+
+@property --value {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
