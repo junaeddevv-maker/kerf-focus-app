@@ -1,6 +1,17 @@
 name: Build Android APK
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'index.html'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'capacitor.config.ts'
+      - 'android/**'
+      - '.github/workflows/android-apk.yml'
   workflow_dispatch:
 
 permissions:
@@ -16,17 +27,22 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Verify Capacitor Android directory
-        run: |
-          if [ ! -f android/gradlew ]; then
-            echo "Android project not generated yet. Run 'npm install @capacitor/core @capacitor/cli @capacitor/android && npm run build && npx cap add android' first."
-            exit 1
-          fi
-          chmod +x android/gradlew
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build web app
+        run: npm run build
+      - name: Sync Capacitor Android assets
+        run: npx cap sync android
+      - name: Verify gradlew wrapper
+        run: test -f android/gradlew && chmod +x android/gradlew
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
       - name: Build debug APK
         working-directory: android
